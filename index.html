@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: darkblue;
+
+        }
+        .calc{
+            background-color: darkred;
+            width: 500px;
+            height: 400px;
+            margin: auto;
+            margin-top: 40px;
+        }
+        #weight{
+            width: 450px;
+            height: 40px;
+            margin-left: 20px;
+            margin-top: 30px;
+        }
+        #height{
+            width: 450px;
+            height: 40px;
+             margin-left: 20px;
+             margin-top: 30px;
+        }
+        button{
+            width: 100px;
+            height: 40px;
+            margin-top: 10px;
+            margin-left: 20px;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <h1 style="margin-left: 60px;">Body Mass Index(BMI)</h1>
+    <input id="weight" type="text">
+    <input id="height" type="text">
+    <button onclick="myfunction()">Calculate BMI</button>
+    <p id="result"></p>
+    </div>
+</body>
+<script>
+    function myfunction() {
+         let weight = parseFloat(document.getElementById('weight').value.trim());
+           let height = parseFloat(document.getElementById('height').value.trim());
+        let result = document.getElementById('result');
+
+                if (!weight || !height) {
+            result.innerHTML = "Please enter both weight and  height.";
+                } else if (isNaN(weight) || isNaN(height)) {
+                    result.innerHTML = "Please enter valid numbers.";
+                } else {
+                     let bmi = weight / (height * height);
+                     if (bmi < 18.5) {
+                        result.innerHTML = `Your BMI is ${bmi.toFixed(2)} and you are Underweight.`;
+                    } else if (bmi >= 18.5 && bmi <= 24.9) {
+                            result.innerHTML = `Your BMI is ${bmi.toFixed(2)} and you are Normal weight.`;
+                        } else if (bmi >= 25 && bmi <= 29.9) {
+                                result.innerHTML = `Your BMI is ${bmi.toFixed(2)} and you are Overweight.`;
+                            } else {
+                                    result.innerHTML = `Your BMI is ${bmi.toFixed(2)} and you are Obese.<br>`;
+                                }
+                               
+
+    }
+    }
+</script>
+</html>
